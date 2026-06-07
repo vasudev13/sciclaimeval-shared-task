@@ -1,0 +1,4 @@
+# Core eval + EDA dependencies for the SciClaimEval shared task
+datasets>=2.0
+scikit-learn>=1.0
+pandas>=1.3

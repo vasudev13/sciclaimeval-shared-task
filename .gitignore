@@ -14,3 +14,5 @@ data/
 # Ignore model checkpoints
 *.ckpt
 *.pt
+# Virtual env
+.venv/
