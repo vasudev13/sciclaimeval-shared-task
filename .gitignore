@@ -7,6 +7,9 @@ __pycache__/
 outputs/
 data/
 
+# Generated prediction files (regenerate via scripts/run_baseline.py)
+results/preds/
+
 # Ignore system files
 .DS_Store
 .env
