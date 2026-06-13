@@ -59,3 +59,43 @@ python scripts/results_logger.py rebuild
 `run_baseline.py` calls `log_run(...)` automatically on real (non-dry-run) runs.
 `results/preds/` is gitignored (predictions are regenerable); `RESULTS.md` and
 `runs.jsonl` are tracked.
+
+## `docling_tables.py` — Docling table re-parse + quality comparison (VAS-72, Phase 2)
+
+Re-parses each table evidence item two ways and compares them, writing structured
+JSON per table + a roll-up report to `docling_tables/`:
+
+1. **Provided representation** — a pure-stdlib LaTeX `tabular` parser turns the
+   `examples/tables/dev/val_tab_*.tex` source into a rectangular cell grid (the table
+   as it ships; the paper JSON stores only caption/name, no cell structure).
+2. **Docling representation** — Docling's TableFormer model re-parses the rendered
+   table PNG into a structured grid — the candidate that may *fix* multicolumn/
+   multirow/rotated-header artefacts the raw LaTeX parse mangles.
+
+```bash
+# Validate parsing + output format for free (stdlib only, no docling install)
+python scripts/docling_tables.py --dry-run \
+    --tables-dir examples/tables/dev --png-dir examples/tables_png/dev \
+    --out-dir docling_tables
+
+# Real Docling re-parse (needs Python >= 3.10 + `pip install docling`)
+pip install docling
+python scripts/docling_tables.py \
+    --tables-dir examples/tables/dev --png-dir examples/tables_png/dev \
+    --out-dir docling_tables
+```
+
+Notes:
+- **`docling` is gated like the API baseline.** It requires Python >= 3.10 (this repo's
+  default env is 3.9.6) and pulls torch + the TableFormer weights (multi-GB). It is
+  imported lazily; `--dry-run` runs the whole pipeline with the standard library only,
+  and the real path exits cleanly with code 2 if docling is not installed — safe for
+  unattended runs.
+- Output: `docling_tables/<table_id>.json` holds both representations + a per-table
+  diff; `docling_tables/COMPARISON.md` is the roll-up (verdict counts + per-table
+  rows×cols). `verdict=differs` flags the tables where Docling reshaped the grid —
+  the candidates to inspect for a fix vs. a Docling failure.
+- Known noisy provided-LaTeX cases: `val_tab_0005` / `val_tab_0006` are single-column
+  token-attention heatmaps (`\cellcolor{red!NN}` per word), not data tables — the
+  comparison flags exactly this kind of table where structured re-parsing is expected
+  to diverge most.

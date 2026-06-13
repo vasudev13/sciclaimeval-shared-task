@@ -1,0 +1,52 @@
+{
+  "table_id": "val_tab_0042",
+  "source_tex": "examples/tables/dev/val_tab_0042.tex",
+  "source_png": "examples/tables_png/dev/val_tab_0042.png",
+  "provided_latex": {
+    "rows": [
+      [
+        "",
+        "Objectworld (sec)",
+        "Highway (sec)"
+      ],
+      [
+        "ELIRL",
+        "\\ \\ 17.0550.091",
+        "21.4380.173"
+      ],
+      [
+        "ELIRLre",
+        "\\ \\ 17.0680.091",
+        "21.4400.173"
+      ],
+      [
+        "MaxEnt IRL",
+        "\\ \\ 16.5720.407",
+        "18.2830.775"
+      ],
+      [
+        "GPIRL",
+        "1008.18167.261",
+        "392.11718.484"
+      ]
+    ],
+    "n_rows": 5,
+    "n_cols": 3,
+    "header": [
+      "",
+      "Objectworld (sec)",
+      "Highway (sec)"
+    ],
+    "caption": "Table 1 : The average learning time per task. The standard error is reported after the .",
+    "parse_ok": true,
+    "note": ""
+  },
+  "docling": null,
+  "comparison": {
+    "docling_run": false,
+    "verdict": "not-run",
+    "dim_match": null,
+    "delta_rows": null,
+    "delta_cols": null
+  }
+}

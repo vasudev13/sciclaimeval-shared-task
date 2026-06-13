@@ -1,0 +1,88 @@
+{
+  "table_id": "val_tab_1591",
+  "source_tex": "examples/tables/dev/val_tab_1591.tex",
+  "source_png": "examples/tables_png/dev/val_tab_1591.png",
+  "provided_latex": {
+    "rows": [
+      [
+        "Features / Language",
+        "\\#F",
+        "ar",
+        "bn",
+        "fi",
+        "ja",
+        "ko",
+        "ru",
+        "te"
+      ],
+      [
+        "(All) Features",
+        "11",
+        "0.948",
+        "0.728",
+        "0.907",
+        "0.884",
+        "0.916",
+        "0.851",
+        "0.872"
+      ],
+      [
+        "(W/o) LLM as a Judge",
+        "9",
+        "0.951",
+        "0.867",
+        "0.923",
+        "0.885",
+        "0.929",
+        "0.829",
+        "0.940"
+      ],
+      [
+        "(W/o) Low. Correlation",
+        "7",
+        "0.912",
+        "0.866",
+        "0.898",
+        "0.853",
+        "0.891",
+        "0.811",
+        "0.904"
+      ],
+      [
+        "(Only) LLM as a Judge",
+        "2",
+        "0.938",
+        "0.867",
+        "0.921",
+        "0.881",
+        "0.921",
+        "0.826",
+        "0.918"
+      ]
+    ],
+    "n_rows": 5,
+    "n_cols": 9,
+    "header": [
+      "Features / Language",
+      "\\#F",
+      "ar",
+      "bn",
+      "fi",
+      "ja",
+      "ko",
+      "ru",
+      "te"
+    ],
+    "caption": "Table 4: Kendall Tau () scores using different features for training the random forest regression model.",
+    "parse_ok": true,
+    "note": ""
+  },
+  "docling": null,
+  "comparison": {
+    "docling_run": false,
+    "verdict": "not-run",
+    "dim_match": null,
+    "delta_rows": null,
+    "delta_cols": null
+  }
+}

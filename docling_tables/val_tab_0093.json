@@ -1,0 +1,57 @@
+{
+  "table_id": "val_tab_0093",
+  "source_tex": "examples/tables/dev/val_tab_0093.tex",
+  "source_png": "examples/tables_png/dev/val_tab_0093.png",
+  "provided_latex": {
+    "rows": [
+      [
+        "p4cm p0.75cm Setting",
+        "Example",
+        "Mean PPL"
+      ],
+      [
+        "Corpus",
+        "[Baseball is a type of sport.]",
+        "434.42"
+      ],
+      [
+        "Default",
+        "[Baseball isn't a type of sport.]",
+        "288.94"
+      ],
+      [
+        "Contrasting",
+        "Baseball is a type of sport. [Baseball isn't a type of sport.]",
+        "533.56"
+      ],
+      [
+        "Discourse",
+        "Baseball is a type of sport. Therefore, [baseball isn't a type of sport.]",
+        "477.44"
+      ],
+      [
+        "Mask",
+        "MASK is a type of sport. [MASK isn't a type of sport.]",
+        "448.23"
+      ]
+    ],
+    "n_rows": 6,
+    "n_cols": 3,
+    "header": [
+      "p4cm p0.75cm Setting",
+      "Example",
+      "Mean PPL"
+    ],
+    "caption": "Table 3: Mean perplexity (PPL) calculated using the GPT-J-6B model. Only the strings enclosed in square brackets are considered during calculation in order to provide a fair comparison with similar token length. For Corpus, PPL is calculated using the provided gold completion.",
+    "parse_ok": true,
+    "note": ""
+  },
+  "docling": null,
+  "comparison": {
+    "docling_run": false,
+    "verdict": "not-run",
+    "dim_match": null,
+    "delta_rows": null,
+    "delta_cols": null
+  }
+}

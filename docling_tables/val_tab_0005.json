@@ -1,0 +1,40 @@
+{
+  "table_id": "val_tab_0005",
+  "source_tex": "examples/tables/dev/val_tab_0005.tex",
+  "source_png": "examples/tables_png/dev/val_tab_0005.png",
+  "provided_latex": {
+    "rows": [
+      [
+        "l@ 0.34ptwhite!00.99 <sos> the person giving the demonstration is a man <eos> CJK*"
+      ],
+      [
+        "0.3ptwhite!00.99 <sos> a dog participating in a race while wearing the number 6 . <eos> CJK*"
+      ],
+      [
+        "0.34ptwhite!00.99 <sos> three women are talking about their matching wigs and silver leggings . <eos> CJK*"
+      ],
+      [
+        "0.3ptwhite!00.99 <sos> is there any truth to the rumor that the host of the \\_unk on \\_unk , greg \\_unk is dead ? \\_unk has been down and there is no new information on the web about the future of the site or the \\_unk , greg \\_unk . what 's going on ? how could \\_unk not comment on the past us election ( nov. 7th ) nor the iranian nuclear program ? something must be wrong , where is this guy ? internet chat rooms have noted that \\_unk was injured in a fly fishing accident earlier this month . details are unknown . can anyone clear this up ? <eos> CJK*"
+      ],
+      [
+        "0.3ptwhite!00.99 <sos> is it okay if i mind \\_unk with my goldfish ? yes , but be careful , you may be overwhelmed when you connect to such a clearly superior intellect ... <eos> CJK*"
+      ]
+    ],
+    "n_rows": 5,
+    "n_cols": 1,
+    "header": [
+      "l@ 0.34ptwhite!00.99 <sos> the person giving the demonstration is a man <eos> CJK*"
+    ],
+    "caption": "Table 2 : Analysis of the Adversary. For selected SNLI (upper) and Yahoo (lower) sentences, word dropout scores are from a trained adversary and normalized per sentence. Darker colouring indicates a higher dropout probability. Boxed words are those selected to be dropped.\\\\ <sos> = start of the sequ",
+    "parse_ok": true,
+    "note": ""
+  },
+  "docling": null,
+  "comparison": {
+    "docling_run": false,
+    "verdict": "not-run",
+    "dim_match": null,
+    "delta_rows": null,
+    "delta_cols": null
+  }
+}
