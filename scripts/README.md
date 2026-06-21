@@ -99,3 +99,54 @@ Notes:
   token-attention heatmaps (`\cellcolor{red!NN}` per word), not data tables — the
   comparison flags exactly this kind of table where structured re-parsing is expected
   to diverge most.
+
+## `agent_graph.py` — routed multi-agent pipeline (VAS-74, Phase 3)
+
+Wires the Phase 1/2 blocks into a routed graph and produces Task 1 predictions:
+
+```
+ClaimRouter ──▶ TableVerifier  ─┐
+          └──▶ FigureVerifier ─┴─▶ ResultAggregator
+```
+
+- **ClaimRouter** routes on the record's `evi_type` (fallbacks: evidence path naming,
+  then a claim-text keyword peek) — 100% routing accuracy on the bundled examples when
+  `evi_type` is present.
+- **TableVerifier** linearizes the LaTeX table source (reusing `docling_tables.py`'s
+  parser; Docling re-parse and fine-tuned Gemma plug in behind the same string
+  interface later — VAS-78) and asks the text LLM `Supported`/`Refuted`.
+- **FigureVerifier** sends the raw evidence PNG to the vision LLM zero-shot (same
+  prompt conventions as `run_baseline.py`, so agent-vs-single-pass is comparable).
+- **ResultAggregator** writes the official Task 1 format and rolls up routing + metrics.
+
+```bash
+# Validate the whole graph (routing, retry, aggregation, format, tick log) for free
+python scripts/agent_graph.py --source file \
+    --input examples/task1_ground_truth.json --evidence-dir examples \
+    --tables-dir examples/tables/dev --dry-run \
+    --out results/preds/agentgraph_dryrun_task1.json
+python run_eval.py --task task1 --pred_task1 results/preds/agentgraph_dryrun_task1.json
+
+# Real routed run once OPENAI_API_KEY + budget are approved
+export OPENAI_API_KEY=...
+python scripts/agent_graph.py --source hf --evidence-dir <evidence_root> \
+    --tables-dir examples/tables/dev \
+    --out results/preds/agentgraph_dev_task1.json
+
+# Print the equivalent llama-deploy service wiring (manifest stays in sync with GRAPH)
+python scripts/agent_graph.py --emit-deploy
+```
+
+Notes:
+- **Why no hard `llama-deploy` import.** llama-deploy + its torch/llama-index deps are
+  heavyweight and aren't needed to define or validate the graph. The orchestrator is a
+  faithful, dependency-free model of a llama-deploy service graph — named services,
+  message edges, an `ExponentialBackoffRetryPolicy` (3 retries) on every verifier call,
+  graph-shape validation (acyclic, single source/sink) before any work runs, and
+  tick-level JSONL logging. `--emit-deploy` prints the real llama-deploy wiring so the
+  deployment manifest stays in sync. Same convention as the other scripts: `--dry-run`
+  is pure stdlib; the real path exits cleanly (code 2) if `OPENAI_API_KEY` is missing.
+- **Tick log** (`results/logs/agent_ticks.jsonl`, `--log '' ` to disable): one JSON
+  record per agent step — agent name, claim id, decision, signal, latency, token
+  counts, retry attempts — the per-step observability the VAS-74 acceptance asks for.
+  `results/logs/` is gitignored (regenerable).

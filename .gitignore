@@ -9,6 +9,8 @@ data/
 
 # Generated prediction files (regenerate via scripts/run_baseline.py)
 results/preds/
+# Tick-level agent logs (regenerate via scripts/agent_graph.py)
+results/logs/
 
 # Ignore system files
 .DS_Store

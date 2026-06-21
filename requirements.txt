@@ -12,3 +12,10 @@ openai>=1.0
 # real re-parse, not for --dry-run (pure stdlib). Requires Python >= 3.10 and pulls
 # torch + the TableFormer weights (multi-GB), so it is left commented out by default.
 # docling>=2.0
+
+# Agent graph orchestration (scripts/agent_graph.py, VAS-74) — only needed to run the
+# real llama-deploy deployment. The reference orchestrator in agent_graph.py is a
+# dependency-free model of the same graph, so --dry-run needs none of this and the
+# graph/routing/retry/logging all validate without it. Left commented out by default.
+# llama-deploy>=0.3
+# llama-index-core>=0.11
